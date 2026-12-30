@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="wg wg-deck">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SOC Paradox Sim | Project Presentation</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400&display=swap');
-
         :root {
             --bg-color: #020617;
             --card-bg: #0f172a;
@@ -164,8 +162,21 @@
             .grid { grid-template-columns: 1fr; }
         }
     </style>
+    <link rel="stylesheet" href="site-style/wg.css">
 </head>
 <body>
+
+    <!-- Shared header: keep the same on every page (styles in site-style/wg.css) -->
+    <header class="wg-header">
+        <div class="wg-header-in">
+            <a class="wg-brand" href="https://wellytg.github.io"><span class="wg-mark" aria-hidden="true">WG</span><span>Wellington G.</span></a>
+            <div class="wg-links" role="navigation" aria-label="Site">
+                <a href="https://wellytg.github.io">Home</a>
+                <a href="https://wellytg.github.io/soc-paradox/">SOC Paradox</a>
+                <a href="https://wellytg.github.io/soc-paradox-sim/">Simulator</a>
+            </div>
+        </div>
+    </header>
 
     <a href="../index.html" class="btn-back">← Back to Portfolio</a>
 
@@ -229,6 +240,11 @@
         </div>
         <div class="footer">SOC Strategy Simulation | Research Day 2026</div>
     </div>
+
+    <!-- Shared footer -->
+    <footer class="wg-footer">
+        <p><a href="https://wellytg.github.io">Back to wellytg.github.io</a> &nbsp;|&nbsp; <a href="https://wellytg.github.io/soc-paradox/">SOC Paradox</a> &nbsp;|&nbsp; <a href="https://wellytg.github.io/soc-paradox-sim/">Simulator</a> &nbsp;|&nbsp; <a href="https://wellytg.github.io/bloghome.html">Blog</a></p>
+    </footer>
 
 </body>
 </html>

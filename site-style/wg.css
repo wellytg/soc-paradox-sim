@@ -1,0 +1,184 @@
+/* Shared style for the SOC Paradox pages, matching https://wellytg.github.io (Crimson Sapphire).
+   The same site-style/ folder sits in soc-paradox and soc-paradox-sim: change both copies together.
+   Every class starts with wg- so it cannot collide with Tailwind, Bootstrap or a page's own classes.
+   Use: <html class="wg wg-PAGE">, this file, then the .wg-header and .wg-footer blocks.
+   Fonts: Chakra Petch, IBM Plex Sans, JetBrains Mono (SIL OFL 1.1, licences in fonts/). */
+
+@font-face { font-family: "Chakra Petch"; font-weight: 500; font-display: swap; src: url("fonts/chakra-petch-500.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 600; font-display: swap; src: url("fonts/chakra-petch-600.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 700; font-display: swap; src: url("fonts/chakra-petch-700.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: swap; src: url("fonts/ibm-plex-sans.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400 500; font-display: swap; src: url("fonts/jetbrains-mono.woff2") format("woff2"); }
+
+/* ---- tokens (copied from the home page's style.css) ---- */
+:root {
+  --wg-ground: #06080D; --wg-panel: #0B111C; --wg-panel-2: #101A2B; --wg-row: #10121A;
+  --wg-hair: #1D2A40; --wg-hair-2: #243146; --wg-frame: #1C2738;
+  --wg-ink: #E6ECF5; --wg-ink-2: #B9C4D4; --wg-mute: #8593AA;
+  --wg-steel: #AEBBCC; --wg-steel-line: #3A4A63; --wg-steel-ink: #0A0F17;
+  --wg-btn: #111824; --wg-btn-hover: #172131;
+  --wg-sapphire: #3D7BFF; --wg-sapphire-lt: #6C9CFF; --wg-sapphire-deep: #0F52BA;
+  --wg-crimson: #D7263D; --wg-crimson-deep: #7A0F1F;
+  /* status colours the study pages need and the home page does not have */
+  --wg-good: #2FA36B; --wg-good-deep: #0F3A29; --wg-warn: #D9A13B; --wg-warn-deep: #41300F;
+  --wg-display: "Chakra Petch", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --wg-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --wg-mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --wg-gutter: 24px;
+}
+@media (max-width: 640px) { :root { --wg-gutter: 16px; } }
+
+/* ---- base ---- */
+.wg { background: var(--wg-ground); color-scheme: dark; -webkit-text-size-adjust: 100%; }
+.wg body { margin: 0; background: var(--wg-ground); color: var(--wg-ink); font-family: var(--wg-body); }
+.wg :focus-visible { outline: 2px solid var(--wg-sapphire); outline-offset: 2px; }
+
+/* ---- header and footer ---- */
+.wg-header, .wg-header *, .wg-footer, .wg-footer * { box-sizing: border-box; }
+.wg-header { width: 100%; background: var(--wg-ground); border-bottom: 1px solid #141C2A; }
+.wg-header-in { max-width: 1240px; min-height: 60px; margin: 0 auto; padding: 8px var(--wg-gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; }
+.wg-header .wg-brand { display: inline-flex; align-items: center; gap: 12px; color: var(--wg-ink); text-decoration: none; font: 600 14px/1.2 var(--wg-display); letter-spacing: .12em; text-transform: uppercase; }
+.wg-mark { display: inline-grid; place-items: center; width: 36px; height: 36px; background: var(--wg-sapphire-deep); color: var(--wg-ink); font: 700 14px/1 var(--wg-display); letter-spacing: .04em;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); }
+.wg-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.wg-links a { display: inline-block; padding: 8px 0 6px; border-bottom: 2px solid transparent; font: 600 12px/1.4 var(--wg-display); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--wg-mute); transition: color .14s ease, border-color .14s ease; }
+.wg-links a:hover, .wg-links a[aria-current] { color: var(--wg-ink); border-bottom-color: var(--wg-sapphire); }
+.wg-footer { width: 100%; max-width: 1240px; margin: 0 auto; padding: 24px var(--wg-gutter) 32px; font: 12px/1.9 var(--wg-mono); color: var(--wg-mute); text-align: center; }
+.wg-footer p { margin: 0; }
+.wg-footer a { color: var(--wg-ink-2); text-decoration: underline; text-underline-offset: 2px; }
+.wg-footer a:hover { color: var(--wg-ink); }
+
+/* ---- components for pages built on this file alone ---- */
+.wg-page { font: 16px/1.6 var(--wg-body); }
+.wg-page *, .wg-page *::before { box-sizing: border-box; }
+.wg-page :is(h1, h2, h3, p) { margin: 0; }
+.wg-main { max-width: 1240px; margin: 0 auto; padding: 16px var(--wg-gutter) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+/* cut-corner frame: the background is the stroke, ::before is the fill */
+.wg-panel, .wg-card { --c: 22px; --stroke: var(--wg-frame); --fill: linear-gradient(180deg, #0C121D, #090D15);
+  position: relative; isolation: isolate; background: var(--stroke);
+  clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+.wg-panel::before, .wg-card::before { content: ""; position: absolute; inset: 1px; z-index: -1; background: var(--fill);
+  clip-path: polygon(calc(var(--c) - .5px) 0, 100% 0, 100% calc(100% - var(--c) + .5px), calc(100% - var(--c) + .5px) 100%, 0 100%, 0 calc(var(--c) - .5px)); }
+.wg-panel { padding: 24px 28px 28px; }
+.wg-card { --c: 12px; --stroke: var(--wg-hair-2); --fill: var(--wg-panel); padding: 18px; }
+.wg-hero { --fill: linear-gradient(160deg, #0D1830 0%, var(--wg-panel) 55%); padding: 36px 28px; }
+.wg-kicker { font: 500 13px/1.5 var(--wg-mono); letter-spacing: .04em; color: var(--wg-sapphire-lt); }
+.wg-hero h1 { margin: 14px 0; font: 700 clamp(30px, 5vw, 54px)/1.08 var(--wg-display); letter-spacing: .02em; text-transform: uppercase; }
+.wg-hero h1 span { color: var(--wg-sapphire); }
+.wg-lede { max-width: 42em; font-size: 18px; color: var(--wg-ink-2); }
+.wg-page .wg-byline { margin-top: 20px; font: 13px/1.6 var(--wg-mono); color: var(--wg-mute); }
+.wg-page .wg-hd { padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--wg-btn-hover); }
+.wg-panel h2 { font: 600 20px/1.3 var(--wg-display); letter-spacing: .1em; text-transform: uppercase; }
+.wg-hd p { margin-top: 4px; color: var(--wg-mute); }
+.wg-two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.wg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 10px; }
+.wg-cards .wg-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.wg-card h3 { font: 600 16px/1.3 var(--wg-display); letter-spacing: .04em; }
+.wg-card p { margin-top: 8px; font-size: 15px; color: var(--wg-ink-2); }
+.wg-text { color: var(--wg-ink-2); }
+.wg-text strong { color: var(--wg-ink); font-weight: 600; }
+.wg-page .wg-quote { margin-top: 18px; padding: 14px 16px; background: var(--wg-row); border-left: 2px solid var(--wg-sapphire); font-style: italic; color: var(--wg-ink-2); }
+.wg-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.wg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 20px; font: 600 13px/1.2 var(--wg-display); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--wg-ink); background: #1A2536; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); transition: background-color .14s ease; }
+.wg-btn:hover { background: var(--wg-hair-2); }
+.wg-btn-main { background: var(--wg-steel); color: var(--wg-steel-ink); }
+.wg-btn-main:hover { background: var(--wg-ink); }
+.wg .wg-btn:focus-visible { outline: 3px solid var(--wg-sapphire); outline-offset: -4px; }
+.wg-btn svg, .wg-link svg { width: 18px; height: 18px; flex: none; }
+.wg-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--wg-sapphire-lt); text-underline-offset: 3px; }
+.wg-link:hover { color: var(--wg-ink); }
+.wg-scroll { overflow-x: auto; }
+.wg-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; }
+.wg-table th { padding: 10px 14px; background: var(--wg-panel-2); font: 600 12px/1.4 var(--wg-display); letter-spacing: .12em; text-transform: uppercase; color: var(--wg-steel); }
+.wg-table td { padding: 12px 14px; border-top: 1px solid var(--wg-hair); color: var(--wg-ink-2); }
+.wg-table td:first-child { font-weight: 600; color: var(--wg-ink); }
+.wg-chip { display: inline-block; min-width: 104px; padding: 3px 8px; border: 1px solid; text-align: center; font: 600 11px/1.5 var(--wg-display); letter-spacing: .1em; text-transform: uppercase; color: #fff; }
+.wg-chip-bad { background: var(--wg-crimson-deep); border-color: var(--wg-crimson); }
+.wg-chip-good { background: var(--wg-good-deep); border-color: var(--wg-good); }
+.wg-chip-mid { background: var(--wg-warn-deep); border-color: var(--wg-warn); }
+.wg-row { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 24px; }
+@media (max-width: 760px) {
+  .wg-two { grid-template-columns: minmax(0, 1fr); }
+  .wg-panel { padding: 20px 16px 22px; }
+  .wg-table th, .wg-table td { padding: 10px 8px; }
+  .wg-table th { letter-spacing: .06em; }
+  .wg-chip { min-width: 0; letter-spacing: .04em; }
+}
+
+/* ---- simulator (Tailwind; palette comes from wg-tailwind.js) ---- */
+.wg-sim body { padding: 0; justify-content: flex-start; }
+.wg-sim #app { width: calc(100% - 16px); margin: 24px auto 0; position: relative; isolation: isolate; border-color: transparent; background: var(--wg-frame); box-shadow: none; --c: 18px;
+  clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+@media (min-width: 640px) { .wg-sim #app { width: calc(100% - 32px); } }
+.wg-sim #app::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #0C121D, #090D15);
+  clip-path: polygon(calc(var(--c) - .5px) 0, 100% 0, 100% calc(100% - var(--c) + .5px), calc(100% - var(--c) + .5px) 100%, 0 100%, 0 calc(var(--c) - .5px)); }
+.wg-sim :is(h1, h2, h3, button) { font-family: var(--wg-display); letter-spacing: .06em; }
+.wg-sim :is([class*="text-[8px]"], [class*="text-[9px]"], [class*="text-[10px]"], [class*="text-[11px]"]) { font-size: 11px; }
+.wg-sim #leaderboard-body .text-slate-700 { color: var(--wg-mute); }
+.wg-sim #explanation-box { border-color: var(--wg-hair-2); }
+.wg-sim button.bg-slate-800:hover { background-color: var(--wg-btn-hover); }
+/* Study stimulus: the alert stream keeps its original colours and shape, so the task stays as hard as before. */
+.wg-sim #stream { background: #020617; border-color: #1e293b; border-radius: 12px; }
+.wg-sim #stream .bg-slate-700\/80 { background-color: rgb(51 65 85 / .8); border-radius: 2px; }
+.wg-sim #stream .bg-slate-600\/80 { background-color: rgb(71 85 105 / .8); }
+
+/* ---- Research Day slides (presentation.html keeps its own layout CSS) ---- */
+.wg-deck { --bg-color: var(--wg-ground); --card-bg: var(--wg-panel); --accent-green: var(--wg-sapphire-lt); --accent-purple: var(--wg-sapphire); --text-primary: var(--wg-ink); --text-secondary: var(--wg-ink-2); }
+.wg-deck body { position: relative; }
+.wg-deck h1 { background: none; -webkit-text-fill-color: currentColor; font: 700 clamp(28px, 4.2vw, 52px)/1.1 var(--wg-display); letter-spacing: .02em; text-transform: uppercase; }
+.wg-deck h2 { font: 600 clamp(22px, 3vw, 34px)/1.2 var(--wg-display); letter-spacing: .06em; text-transform: uppercase; color: var(--wg-ink); }
+.wg-deck h3 { font-weight: 400; }
+.wg-deck .slide { min-height: calc(100vh - 61px); border-bottom-color: var(--wg-hair); }
+.wg-deck .slide::before { background: radial-gradient(circle, rgba(61, 123, 255, .07) 0%, transparent 70%); }
+.wg-deck .content-box { border-color: var(--wg-hair-2); border-radius: 0; box-shadow: none; }
+.wg-deck .tagline { color: var(--wg-sapphire-lt); }
+.wg-deck .stat-card { background: var(--wg-row); border-left: 2px solid var(--wg-sapphire); border-radius: 0; }
+.wg-deck .btn-back { position: absolute; top: 80px; left: max(var(--wg-gutter), calc((100% - 1192px) / 2)); background: var(--wg-btn); color: var(--wg-ink-2); border-color: var(--wg-hair-2); border-radius: 0; }
+.wg-deck .btn-back:hover { background: var(--wg-btn-hover); color: var(--wg-ink); }
+@media (max-width: 640px) { .wg-deck .btn-back { top: 112px; } .wg-deck .slide { padding: 60px 16px; } .wg-deck .content-box { padding: 24px 18px; } .wg-deck li { font-size: 1rem; } }
+
+/* ---- agreement dashboard (Bootstrap 5.3, data-bs-theme="dark") ---- */
+.wg-dash { --bs-body-bg: var(--wg-ground); --bs-body-color: var(--wg-ink); --bs-border-color: var(--wg-hair); --bs-primary-rgb: 15, 82, 186; --hi: #0F3A29; --md: #41300F; --lo: #4A1019; }
+.wg-dash body { padding: 0; }
+.wg-dash .wg-header-in { max-width: 1520px; }
+.wg-dash .container-fluid { max-width: 1520px; padding: 16px var(--wg-gutter) 0; }
+.wg-dash .dashboard-header { background: linear-gradient(160deg, #0D1830 0%, var(--wg-panel) 55%); border: 1px solid var(--wg-frame); border-radius: 0; box-shadow: none; margin-bottom: 20px; }
+.wg-dash h1.text-dark { color: var(--wg-ink) !important; font: 700 clamp(24px, 3.4vw, 38px)/1.12 var(--wg-display); letter-spacing: .03em; text-transform: uppercase; }
+.wg-dash .text-muted { color: var(--wg-ink-2) !important; }
+.wg-dash .badge.bg-primary { background: var(--wg-panel-2) !important; border: 1px solid var(--wg-hair-2); border-radius: 0; color: var(--wg-ink); font: 600 12px/1.3 var(--wg-display); font-size: 12px !important; letter-spacing: .06em; }
+.wg-dash .legend-box { border-radius: 0; }
+.wg-dash .legend-item:nth-child(1) .legend-box { background-color: var(--hi) !important; border-color: var(--wg-good) !important; }
+.wg-dash .legend-item:nth-child(2) .legend-box { background-color: var(--md) !important; border-color: var(--wg-warn) !important; }
+.wg-dash .legend-item:nth-child(3) .legend-box { background-color: var(--lo) !important; border-color: var(--wg-crimson) !important; }
+.wg-dash .consensus-high { background-color: var(--hi) !important; border-left-color: var(--wg-good); }
+.wg-dash .consensus-med { background-color: var(--md) !important; border-left-color: var(--wg-warn); }
+.wg-dash .consensus-low { background-color: var(--lo) !important; border-left-color: var(--wg-crimson); }
+.wg-dash .nav-tabs { border-bottom: 1px solid var(--wg-hair-2); padding: 0 !important; }
+.wg-dash .nav-tabs .nav-link { border-radius: 0 !important; font: 600 13px/1.3 var(--wg-display); letter-spacing: .08em; text-transform: uppercase; color: var(--wg-mute); padding: 12px 16px; }
+.wg-dash .nav-tabs .nav-link:hover { background: var(--wg-btn-hover); color: var(--wg-ink); }
+.wg-dash .nav-tabs .nav-link.active { color: var(--wg-ink) !important; background: var(--wg-panel) !important; border-color: transparent transparent var(--wg-sapphire) !important; }
+.wg-dash .nav-tabs .nav-link:focus-visible { outline: 2px solid var(--wg-sapphire); outline-offset: -3px; box-shadow: none; }
+.wg-dash .tab-content { background: var(--wg-panel); border-color: var(--wg-hair-2); border-radius: 0; }
+.wg-dash .table-container, .wg-dash .sticky-header { background: var(--wg-panel); border-radius: 0; box-shadow: none; }
+.wg-dash .table { --bs-table-bg: var(--wg-panel); --bs-table-color: var(--wg-ink); --bs-table-border-color: var(--wg-hair); }
+.wg-dash .table .model-header { background: var(--wg-panel-2); color: var(--wg-steel); border-bottom-color: var(--wg-hair-2); font-family: var(--wg-display); }
+.wg-dash .table .id-cell { background: var(--wg-row); color: var(--wg-sapphire-lt); font-family: var(--wg-mono); font-weight: 500; }
+.wg-dash .table .field-label { color: var(--wg-ink); }
+.wg-dash .table .value-cell { border-right-color: var(--wg-hair); color: var(--wg-ink-2); }
+.wg-dash .table .value-cell[class*="consensus"] { color: var(--wg-ink); }
+.wg-dash .table .spacer-row td { background: var(--wg-ground); }
+@media (max-width: 640px) { .wg-dash .dashboard-header { padding: 18px 16px; } .wg-dash .dashboard-header > .d-flex { flex-direction: column; } .wg-dash #stats-summary { justify-content: flex-start !important; } .wg-dash .nav-tabs .nav-link { padding: 10px 12px; font-size: 12px; } }
+
+/* ---- GCM Explorer (Tailwind; light classes are remapped to dark in wg-tailwind.js) ---- */
+.wg-explorer .container { max-width: 1240px; padding: 28px var(--wg-gutter) 0; }
+.wg-explorer :is(h1, h3) { font-family: var(--wg-display); letter-spacing: .04em; text-transform: uppercase; }
+.wg-explorer h1 { font-weight: 700; }
+.wg-explorer h1 span { display: inline-block; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+.wg-explorer h3 { font-size: 14px; }
+.wg-explorer .nav-btn { border-radius: 0; font: 600 13px/1.4 var(--wg-display); letter-spacing: .08em; text-transform: uppercase; min-height: 44px; }
+.wg-explorer .nav-btn-active { background: var(--wg-steel); color: var(--wg-steel-ink); }
+.wg-explorer .nav-btn-inactive { background: #1A2536; color: var(--wg-ink-2); }
+.wg-explorer :is(.metric-pill, .task-pill) { background: var(--wg-panel-2); color: var(--wg-ink-2); border: 1px solid var(--wg-hair-2); border-radius: 0; }
+.wg-explorer input[type="checkbox"] { flex: none; accent-color: var(--wg-sapphire); }
+
+@media (prefers-reduced-motion: reduce) { .wg-links a, .wg-btn { transition: none; } }
